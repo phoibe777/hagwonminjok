@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>학생·학부모 | 학원의민족</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dongne.css">
+  <link rel="stylesheet" href="css/operator.css">
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/member.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-title">학원의민족</span></a>
+      <a class="btn-outline-soft" href="operator.html">학원 운영자</a>
+    </div>
+  </header>
+  <main class="page-width section operator-page account-page">
+    <h1 class="section-title">학생·학부모 마이페이지</h1>
+    <p id="member-status" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다.</p>
+    <div id="member-auth" hidden>
+      <section class="detail-box operator-auth" aria-labelledby="login-title">
+        <h2 id="login-title">로그인</h2>
+        <form id="member-login">
+          <label class="field operator-field-label">이메일<input name="email" type="email" autocomplete="username" required></label>
+          <label class="field operator-field-label">비밀번호<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="btn-primary-soft" type="submit">로그인</button>
+          <a class="btn-outline-soft" href="reset-password.html">비밀번호 찾기</a>
+        </form>
+      </section>
+      <section class="detail-box operator-auth" aria-labelledby="signup-title">
+        <h2 id="signup-title">회원가입</h2>
+        <form id="member-signup">
+          <label class="field operator-field-label">이름<input name="fullName" autocomplete="name" maxlength="80" required></label>
+          <label class="field operator-field-label">이메일<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <label class="field operator-field-label">전화번호<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+          <label class="field operator-field-label">비밀번호 (8자 이상)<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <div class="operator-fields">
+            <label class="field operator-field-label">거주 시·도<select name="province" required></select></label>
+            <label class="field operator-field-label">거주 시·군·구<select name="district" required></select></label>
+          </div>
+          <div class="consent-box">
+            <label class="consent-label"><input name="consent" type="checkbox" required>
+              <span><strong>개인정보 수집·이용에 동의합니다 (필수)</strong>
+                <small>이름, 이메일, 전화번호, 거주 지역을 계정 관리, 지역 학원 검색과 상담 입력에 사용합니다. 계정 이용 기간 동안 보관하며 계정 및 개인정보 삭제는 사이트 운영팀에 요청할 수 있습니다. 만 14세 미만 학생은 보호자 계정으로 이용해 주세요.</small></span>
+            </label>
+          </div>
+          <button class="btn-primary-soft" type="submit">이메일 회원가입</button>
+        </form>
+      </section>
+    </div>
+    <div id="member-signed-in" hidden>
+      <button id="member-signout" class="btn-outline-soft mb-3" type="button">로그아웃</button>
+      <div id="member-dashboard" hidden>
+        <section class="detail-box" aria-labelledby="profile-title">
+          <h2 id="profile-title">내 정보</h2>
+          <form id="member-profile">
+            <label class="field operator-field-label">이름<input name="fullName" autocomplete="name" maxlength="80" required></label>
+            <label class="field operator-field-label">전화번호<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+            <div class="operator-fields">
+              <label class="field operator-field-label">거주 시·도<select name="province" required></select></label>
+              <label class="field operator-field-label">거주 시·군·구<select name="district" required></select></label>
+            </div>
+            <button class="btn-primary-soft" type="submit">내 정보 저장</button>
+            <p id="profile-status" class="form-status" role="status"></p>
+          </form>
+          <form id="member-email">
+            <label class="field operator-field-label">이메일<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <button class="btn-outline-soft" type="submit">이메일 변경 요청</button>
+            <p id="email-status" class="form-status" role="status"></p>
+          </form>
+        </section>
+        <section class="detail-box" aria-labelledby="favorites-title">
+          <h2 id="favorites-title">찜한 학원</h2>
+          <div id="member-favorites" class="favorite-mini-grid" aria-live="polite"></div>
+          <template id="favorite-card-template">
+            <article class="academy-card favorite-mini">
+              <a class="academy-cover-link"><div class="academy-cover"><img alt="학원 일러스트"></div></a>
+              <button class="heart-button" type="button" aria-label="찜 취소" aria-pressed="true"><span aria-hidden="true">♥</span></button>
+              <div class="academy-body"><h3 class="academy-name"></h3></div>
+            </article>
+          </template>
+        </section>
+        <section class="detail-box" aria-labelledby="consultations-title">
+          <h2 id="consultations-title">내 상담·등록 요청 <span id="member-reply-count" class="request-count-badge" hidden></span></h2>
+          <nav id="member-request-filters" class="operator-actions request-filters" aria-label="요청 상태">
+            <button class="btn-outline-soft" type="button" data-status="pending" aria-pressed="true">대기·진행</button>
+            <button class="btn-outline-soft" type="button" data-status="completed" aria-pressed="false">완료</button>
+            <button class="btn-outline-soft" type="button" data-status="cancelled" aria-pressed="false">취소·거절</button>
+          </nav>
+          <div id="member-consultations" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="page-width">© 2026 학원의민족 · Template designed by <a href="https://htmlcodex.com">HTML Codex</a> (Makaan)</div></footer>
+</body>
+</html>

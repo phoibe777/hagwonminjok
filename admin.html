@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사이트 관리자 | 학원의민족</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dongne.css">
+  <link rel="stylesheet" href="css/operator.css">
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/admin.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-title">학원의민족</span></a>
+    <button id="admin-signout" class="btn-outline-soft" type="button" hidden>로그아웃</button>
+  </div></header>
+  <main class="page-width section operator-page">
+    <h1 class="section-title">사이트 관리자</h1>
+    <p id="admin-status" role="status" aria-live="polite">계정을 확인하고 있습니다.</p>
+    <section id="admin-auth" class="detail-box operator-auth" hidden>
+      <h2>관리자 로그인</h2>
+      <form id="admin-login">
+        <label class="field operator-field-label">이메일<input name="email" type="email" autocomplete="username" required></label>
+        <label class="field operator-field-label">비밀번호<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn-primary-soft" type="submit">로그인</button>
+        <a class="btn-outline-soft" href="reset-password.html">비밀번호 찾기</a>
+      </form>
+    </section>
+    <section id="admin-dashboard" hidden>
+      <h2 class="section-title">학원 등록 심사</h2>
+      <nav id="admin-filters" class="operator-actions request-filters" aria-label="학원 심사 상태">
+        <button class="btn-outline-soft" type="button" data-state="pending" aria-pressed="true">승인 대기</button>
+        <button class="btn-outline-soft" type="button" data-state="published" aria-pressed="false">공개</button>
+        <button class="btn-outline-soft" type="button" data-state="rejected" aria-pressed="false">반려</button>
+        <button class="btn-outline-soft" type="button" data-state="hidden" aria-pressed="false">비공개</button>
+      </nav>
+      <div id="admin-academies" aria-live="polite"></div>
+      <button id="admin-more" class="btn-outline-soft" type="button" hidden>학원 더 보기</button>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="page-width">© 2026 학원의민족 · Template designed by <a href="https://htmlcodex.com">HTML Codex</a> (Makaan)</div></footer>
+</body>
+</html>

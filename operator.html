@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>학원 운영자 | 학원의민족</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dongne.css">
+    <link rel="stylesheet" href="css/operator.css">
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/operator.js?v=20261208-requests" type="module"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a href="index.html" target="_blank" rel="noopener" class="brand" aria-label="학원의민족 메인">
+          <span class="brand-symbol"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+          <span class="brand-title">학원의민족</span>
+        </a>
+        <a href="index.html#academies" target="_blank" rel="noopener" class="btn-outline-soft">공개 학원 검색</a>
+      </div>
+    </header>
+    <main class="page-width section operator-page">
+      <div class="section-heading">
+        <h1 class="section-title">학원 운영자</h1>
+      </div>
+      <p id="operator-status" role="status" aria-live="polite">로그인 상태를 확인하고 있습니다.</p>
+
+      <section id="operator-auth" class="detail-box operator-auth" aria-labelledby="operator-auth-title" hidden>
+        <h2 id="operator-auth-title">운영자 로그인</h2>
+        <form id="operator-auth-form">
+          <div class="field">
+            <label for="operator-email">이메일</label>
+            <input id="operator-email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="operator-password">비밀번호</label>
+            <input id="operator-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="operator-hint">회원가입 시 8자 이상의 비밀번호를 입력하세요.</p>
+          <div class="operator-actions">
+            <button class="btn-primary-soft" type="submit" value="signin">로그인</button>
+            <button class="btn-outline-soft" type="submit" value="signup">이메일 회원가입</button>
+            <a class="btn-outline-soft" href="reset-password.html">비밀번호 찾기</a>
+          </div>
+        </form>
+      </section>
+
+      <div id="operator-account" class="operator-account" hidden>
+        <p id="operator-identity"></p>
+        <button class="btn-outline-soft" id="operator-signout" type="button">로그아웃</button>
+      </div>
+      <div id="operator-dashboard" hidden>
+        <nav class="operator-actions operator-tabs" aria-label="운영자 관리 메뉴">
+          <button class="btn-outline-soft" type="button" id="show-academies" aria-controls="operator-academy-panel" aria-pressed="true">학원 관리</button>
+          <button class="btn-outline-soft" type="button" id="show-requests" aria-controls="operator-request-panel" aria-pressed="false">상담·등록 요청 <span id="operator-request-count" class="request-count-badge" hidden></span></button>
+        </nav>
+        <div id="operator-academy-panel" class="operator-layout">
+          <section class="detail-box" aria-labelledby="operator-list-title">
+            <h2 id="operator-list-title">내 학원</h2>
+            <button id="new-academy" class="btn-outline-soft" type="button">새 학원 등록</button>
+            <p id="operator-list-status" class="operator-hint" role="status"></p>
+            <ul id="operator-academies" class="operator-academies"></ul>
+          </section>
+
+          <section class="detail-box" aria-labelledby="academy-edit-title">
+            <h2 id="academy-edit-title">새 학원 등록</h2>
+            <p class="operator-hint">새 학원은 저장 후 비공개 상태로 유지됩니다. 학원명, 주소, 지역을 바꾸면 다시 공개 승인이 필요합니다.</p>
+            <form id="academy-edit-form">
+              <div class="operator-fields">
+                <div class="field">
+                  <label for="academy-name">학원명</label>
+                  <input id="academy-name" name="academyName" maxlength="100" required>
+                </div>
+                <div class="field">
+                  <label for="academy-province">시·도</label>
+                  <select id="academy-province" name="province" required></select>
+                  <label for="academy-district">시·군·구</label>
+                  <select id="academy-district" name="district" required></select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="academy-address">학원 주소</label>
+                <input id="academy-address" name="address" maxlength="250" required>
+              </div>
+              <div class="field">
+                <label for="academy-intro">학원 소개</label>
+                <textarea id="academy-intro" name="description" maxlength="2000" rows="3" required></textarea>
+              </div>
+              <div id="academy-programs"></div>
+              <section id="academy-media" aria-labelledby="media-title">
+                <h3 id="media-title">학원 사진과 운영 증빙</h3>
+                <p class="operator-hint">대표 1장과 추가 5장까지 JPG·PNG·WebP, 파일당 5MB.</p>
+                <div id="media-slots" class="media-slots"></div>
+                <label class="field operator-field-label">증빙 서류 종류
+                  <select id="proof-type">
+                    <option value="">서류 종류 선택</option>
+                    <option value="registration">학원설립·운영등록증</option>
+                    <option value="tutoring">교습소 신고증명서</option>
+                    <option value="business">사업자등록증</option>
+                  </select>
+                </label>
+                <label class="field operator-field-label">증빙 서류 (PDF·JPG·PNG, 5MB 이하)
+                  <input id="proof-file" type="file" accept="application/pdf,image/jpeg,image/png">
+                </label>
+                <label><input id="proof-skip" type="checkbox"> 테스트 목적으로 인증 서류 제출을 생략합니다.</label>
+                <p class="operator-hint">수업 프로젝트의 운영 확인 용도입니다. 공식 인증을 제공하지 않습니다. 주민등록번호·개인 주소 등 확인에 필요 없는 정보는 가리고 제출해 주세요.</p>
+                <p id="proof-status" class="operator-hint" role="status"></p>
+                <button id="proof-link" class="btn-outline-soft mb-3" type="button" hidden>제출한 서류 내려받기</button>
+              </section>
+              <div class="operator-actions">
+                <button id="add-program" class="btn-outline-soft" type="button">수업 추가</button>
+                <button id="preview-academy" class="btn-outline-soft" type="button">상세 화면 미리보기</button>
+                <button class="btn-primary-soft" type="submit">학원 정보 저장</button>
+                <button id="unpublish-academy" class="btn-outline-soft" type="button" hidden>학원 비공개</button>
+                <button id="resubmit-academy" class="btn-outline-soft" type="button" hidden>다시 승인 요청</button>
+              </div>
+              <p id="academy-moderation-status" class="operator-hint" role="status"></p>
+              <div id="academy-save-status" role="status" aria-live="polite" class="form-status"></div>
+            </form>
+          </section>
+        </div>
+        <section id="operator-request-panel" class="detail-box" aria-labelledby="operator-consult-title" hidden>
+          <h2 id="operator-consult-title">내 학원 상담·등록 요청</h2>
+          <nav id="operator-request-filters" class="operator-actions request-filters" aria-label="요청 상태">
+            <button class="btn-outline-soft" type="button" data-status="pending" aria-pressed="true">대기·진행</button>
+            <button class="btn-outline-soft" type="button" data-status="completed" aria-pressed="false">완료</button>
+            <button class="btn-outline-soft" type="button" data-status="cancelled" aria-pressed="false">취소·거절</button>
+          </nav>
+          <div id="operator-consultations" aria-live="polite"></div>
+        </section>
+      </div>
+      <dialog id="academy-preview" class="detail-box academy-preview" aria-labelledby="preview-title">
+        <div class="operator-actions preview-header">
+          <h2 id="preview-title">학원 상세 미리보기</h2>
+          <form method="dialog"><button class="btn-outline-soft">닫기</button></form>
+        </div>
+        <div class="detail-layout">
+          <div>
+            <img id="preview-cover" class="detail-cover" alt="대표 사진 미리보기">
+            <div id="preview-gallery" class="detail-gallery"></div>
+            <h3 class="mt-3">학원 소개</h3>
+            <p id="preview-description" class="preview-copy"></p>
+            <h3>수업 정보</h3>
+            <ul id="preview-programs" class="detail-list"></ul>
+          </div>
+          <aside class="detail-box">
+            <h2 id="preview-name"></h2>
+            <p><b>주소</b> <span id="preview-address"></span></p>
+            <p><b>수강료</b> <span id="preview-fee"></span></p>
+            <p id="preview-rating" class="academy-rating"></p>
+            <div class="detail-actions">
+              <button class="btn-primary-soft" type="button" disabled>상담 신청하기</button>
+              <button class="btn-outline-soft" type="button" disabled>등록하기</button>
+            </div>
+          </aside>
+        </div>
+      </dialog>
+
+      <template id="program-template">
+        <fieldset class="operator-program">
+          <legend>수업</legend>
+          <div class="operator-fields">
+            <label class="field operator-field-label">과목
+              <select data-field="subject" required><option value="">과목을 선택하세요</option></select>
+            </label>
+            <label class="field operator-field-label">월 수강료 (원)
+              <input data-field="fee" type="number" min="0" max="10000000" step="1" inputmode="numeric" required>
+            </label>
+          </div>
+          <div class="operator-grade-group" role="group" aria-label="대상 학년"></div>
+          <label class="field operator-field-label">수업 방식
+            <textarea data-field="method" maxlength="1000" rows="2" required></textarea>
+          </label>
+          <div class="field">
+            <span class="operator-field-label">수업 시간</span>
+            <div class="program-schedule-slots"></div>
+            <button class="btn-outline-soft add-schedule-slot" type="button">요일·시간 추가</button>
+          </div>
+          <label class="field operator-field-label legacy-schedule" hidden>기존 수업 시간 메모
+            <input data-field="schedule" maxlength="200">
+          </label>
+          <label class="field operator-field-label">강사진 소개 (선택)
+            <textarea data-field="instructors" maxlength="1000" rows="2"></textarea>
+          </label>
+          <button class="btn-outline-soft remove-program" type="button">이 수업 제거</button>
+        </fieldset>
+      </template>
+    </main>
+    <footer class="site-footer">
+      <div class="page-width">
+        <div class="footer-bottom" style="border:0;margin:0">
+          <span>© 2026 학원의민족</span>
+          <span>Template designed by <a href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">HTML Codex</a> (Makaan)</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

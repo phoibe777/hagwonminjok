@@ -1,0 +1,59 @@
+.operator-page .section-heading { margin-bottom: 10px; }
+.operator-auth { max-width: 480px; }
+.operator-auth .field, .operator-page form .field { margin-bottom: 14px; }
+.operator-hint { color: #526c75; font-size: .875rem; margin: 12px 0; }
+.operator-layout { display: grid; grid-template-columns: minmax(220px, .65fr) minmax(0, 1.35fr); align-items: start; gap: 22px; }
+.operator-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.operator-actions, .operator-account, .operator-grade-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.operator-account { margin-bottom: 20px; }
+.operator-account[hidden] { display: none; }
+.operator-account p { margin: 0; overflow-wrap: anywhere; }
+.operator-academies { list-style: none; margin: 0; padding: 0; }
+.operator-academies li + li { margin-top: 8px; }
+.operator-academies button { width: 100%; text-align: left; overflow-wrap: anywhere; }
+.operator-program { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; padding: 16px; }
+.operator-program legend { float: none; width: auto; font-size: 1rem; font-weight: 800; padding: 0 6px; }
+.operator-field-label { display: block; color: #355662; font-weight: 800; font-size: .85rem; }
+.operator-field-label select, .operator-field-label input, .operator-field-label textarea { display: block; margin-top: 6px; font-weight: 400; }
+.operator-grade-group { margin: 0 0 14px; }
+.operator-grade-group label { display: flex; align-items: center; gap: 5px; }
+.operator-grade-group input { accent-color: var(--primary); }
+.operator-page button:disabled { opacity: .65; cursor: default; }
+.media-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.media-slot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; border-radius: 8px; }
+.media-slot input { display: block; width: 100%; margin: 4px 0; font-size: .8rem; }
+.operator-page input[type="number"] { appearance: textfield; }
+.operator-page input[type="number"]::-webkit-inner-spin-button,
+.operator-page input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.account-page { max-width: 800px; }
+.operator-tabs { margin-bottom: 18px; }
+.operator-tabs [aria-pressed="true"] { background: #e9faf3; border-color: var(--primary); color: #086952; }
+.operator-layout[hidden] { display: none; }
+dialog.academy-preview { width: min(900px, 94vw); max-height: 88vh; margin: auto; overflow: auto; }
+dialog.academy-preview::backdrop { background: #09283880; }
+.preview-header { justify-content: space-between; margin-bottom: 16px; }
+.preview-header h2 { margin: 0; }
+.academy-preview h3 { font-size: 1.15rem; }
+.academy-preview aside { overflow-wrap: anywhere; }
+.request-filters { margin: 12px 0 16px; }
+.request-filters [aria-pressed="true"] { background: #e9faf3; border-color: var(--primary); color: #086952; }
+.request-replies { padding-left: 14px; margin: 14px 0; border-left: 3px solid #a6ddcd; }
+.request-replies p { margin: 2px 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.request-reply-form { margin-top: 14px; }
+.favorite-mini-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,175px),1fr)); gap: 12px; }
+.favorite-mini .academy-cover { height: 114px; }
+.favorite-mini .academy-body { padding: 12px; }
+.favorite-mini .academy-name { font-size: 1rem; overflow-wrap: anywhere; }
+.favorite-mini .heart-button { right: 8px; top: 8px; width: 36px; height: 36px; font-size: 20px; }
+.admin-academy > summary { font-weight: 800; cursor: pointer; }
+.admin-academy[open] > summary { margin-bottom: 12px; }
+.admin-academy p { overflow-wrap: anywhere; }
+.schedule-slot { display: grid; grid-template-columns: 1fr repeat(2,minmax(100px,1fr)) auto; align-items: center; gap: 6px; margin-bottom: 8px; }
+.schedule-slot > button { padding: 5px 10px; }
+.legacy-schedule[hidden] { display: none; }
+@media (max-width: 520px) { .schedule-slot { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) {
+  .operator-page.section { padding-left: 18px; padding-right: 18px; }
+  .operator-layout, .operator-fields { grid-template-columns: 1fr; gap: 0; }
+  .operator-page .nav-wrap > .btn-outline-soft { padding: 8px; font-size: .8rem; }
+}

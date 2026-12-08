@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>학원의민족 | 우리 동네 학원, 한눈에 비교</title>
+    <meta name="description" content="지역·과목·학년별로 학원을 찾아보고 비교하는 서비스, 학원의민족.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dongne.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a href="index.html" class="brand" aria-label="학원의민족 메인">
+          <span class="brand-symbol"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+          <span class="brand-title">학원의민족</span>
+          <span class="brand-badge">BETA</span>
+        </a>
+        <nav class="nav-links" aria-label="주 메뉴"><a href="#academies">학원 둘러보기</a><a href="#features">서비스 소개</a><a href="#feedback">이용 의향 조사</a><a class="operator-nav-link" href="operator.html" target="_blank" rel="noopener">학원 운영자</a></nav>
+        <div class="header-account" data-header-account>
+          <span data-account-name hidden></span>
+          <button type="button" class="account-logout" data-account-logout hidden>로그아웃</button>
+          <a class="btn-outline-soft" href="member.html" data-account-link>로그인</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="eyebrow"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 우리 동네 교육 정보를 더 쉽고 투명하게</span>
+            <h1>우리 동네 학원,<br><em>한눈에 비교하세요.</em></h1>
+            <p class="hero-lead">흩어져 있는 학원 정보 때문에 고민하지 마세요. 지역과 과목에 맞는 학원을 탐색하고, 수업 특징과 수강료를 한곳에서 비교하는 새로운 방법.</p>
+            <div class="hero-actions">
+              <a href="#academies" class="btn-primary-soft">학원 둘러보기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a href="#features" class="btn-outline-soft">서비스 알아보기</a>
+              <a href="#feedback" class="btn-outline-soft">사전 이용 의향 남기기 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-sub" hidden>※ 현재는 서비스 아이디어 검증을 위한 시연용 페이지입니다. 학원·가격 정보는 모두 가상의 예시입니다.</div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="mock-panel">
+              <div class="mock-panel-head">
+                <strong style="font-size:15px;color:#163c4b">내 조건에 맞는 학원 찾기</strong>
+                <span class="tiny-label">미리보기 · 예시</span>
+              </div>
+              <div class="mock-tags"><span>서울</span><span>수학</span><span>중학생</span></div>
+              <div class="mini-result">
+                <img src="img/class-1.svg" alt="">
+                <div><strong>이산구조 수학</strong><small>서울 강남구 · 중등·고등</small><b>월 28만원~</b></div>
+              </div>
+              <div class="mini-result">
+                <img src="img/class-3.svg" alt="">
+                <div><strong>공학화학(1) 과학</strong><small>서울 송파구 · 초등·중등</small><b>월 22만원~</b></div>
+              </div>
+              <div style="display:flex;gap:7px;align-items:center;justify-content:center;background:#effaf6;color:#259b7f;border-radius:9px;padding:13px;margin-top:14px;font-size:12px;font-weight:800">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                학원 정보 · 가격 · 수업 방식 비교
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="search-panel">
+        <form id="academy-search" class="search-form">
+          <div class="field">
+            <label for="province">시·도</label>
+            <select id="province" name="province"><option value="">전체 시·도</option></select>
+          </div>
+          <div class="field">
+            <label for="district">시·군·구</label>
+            <select id="district" name="district" disabled><option value="">전체 시·군·구</option></select>
+          </div>
+          <div class="field">
+            <label for="subject">과목</label>
+            <select id="subject" name="subject">
+              <option value="all">전체 과목</option>
+              <option value="수학">수학</option>
+              <option value="영어">영어</option>
+              <option value="국어">국어</option>
+              <option value="과학">과학</option>
+              <option value="종합">종합</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="grade">학년</label>
+            <select id="grade" name="grade">
+              <option value="all">전체 학년</option>
+              <option value="초등">초등</option>
+              <option value="중등">중등</option>
+              <option value="고등">고등</option>
+            </select>
+          </div>
+          <button class="btn-primary-soft" type="submit" style="height:48px;min-width:150px"><i class="fas fa-search" aria-hidden="true"></i> 학원 검색</button>
+          <div class="search-options">
+            <div class="field">
+              <label for="search-day">수업 요일</label>
+              <select id="search-day" name="weekday">
+                <option value="">전체 요일</option><option value="1">월요일</option><option value="2">화요일</option>
+                <option value="3">수요일</option><option value="4">목요일</option><option value="5">금요일</option>
+                <option value="6">토요일</option><option value="7">일요일</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="search-sort">정렬</label>
+              <select id="search-sort" name="sort">
+                <option value="recent">최근 등록순</option><option value="fee_asc">낮은 수강료순</option>
+                <option value="fee_desc">높은 수강료순</option><option value="schedule">이른 수업 시간순</option>
+                <option value="rating">높은 별점순</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <div class="search-meta">
+          <b>인기 지역</b>
+          <button class="quick-chip" data-region="강남" type="button">#강남</button>
+          <button class="quick-chip" data-region="마포" type="button">#마포</button>
+          <button class="quick-chip" data-region="송파" type="button">#송파</button>
+          <button class="quick-chip" data-region="양천" type="button">#목동</button>
+          <span style="margin-left:auto" hidden>가상 예시 데이터로 검색을 체험할 수 있어요</span>
+        </div>
+      </div>
+      <div class="page-width intro-strip" hidden><strong>안내</strong> · 이 페이지는 학원 탐색 서비스의 프로토타입입니다. 실제 학원 정보, 상담 예약 또는 수강 신청을 제공하지 않습니다.</div>
+      <section class="section page-width" id="academies">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">EXPLORE ACADEMIES</span>
+            <h2 id="catalog-heading" tabindex="-1">관심 있는 학원을 찾아보세요</h2>
+            <p class="section-desc" hidden>위 검색창이나 과목 필터로 예시 학원 목록을 살펴볼 수 있어요.</p>
+          </div>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="subject-row" id="subject-filters" role="group" aria-label="과목 필터">
+          <button class="subject-chip active" type="button" data-subject="all">전체</button>
+          <button class="subject-chip" type="button" data-subject="수학">📐 수학</button>
+          <button class="subject-chip" type="button" data-subject="영어">🔤 영어</button>
+          <button class="subject-chip" type="button" data-subject="국어">📚 국어</button>
+          <button class="subject-chip" type="button" data-subject="과학">🔬 과학</button>
+          <button class="subject-chip" type="button" data-subject="종합">✏️ 종합</button>
+        </div>
+        <div id="academy-grid" class="academy-grid" aria-live="polite"></div>
+        <p id="catalog-status" class="empty-box" role="status">학원 정보를 불러오고 있습니다.</p>
+        <nav id="catalog-pagination" class="catalog-pagination" aria-label="학원 검색 결과 페이지" hidden>
+          <button class="btn-outline-soft" type="button" id="catalog-previous">이전</button>
+          <button class="btn-outline-soft" type="button" id="catalog-next">다음</button>
+        </nav>
+        <template id="academy-card-template">
+          <article class="academy-card">
+            <a class="academy-cover-link"><div class="academy-cover"><img loading="lazy" alt="학원 일러스트"></div></a>
+            <button class="heart-button favorite-button" type="button" aria-label="찜하기" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+            <div class="academy-body">
+              <div class="academy-top"><h3 class="academy-name"></h3><span class="badge-subject"></span></div>
+              <div class="academy-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span class="academy-region"></span></div>
+              <p class="academy-desc"></p>
+              <div class="academy-meta"></div>
+              <p class="academy-rating"></p>
+              <p class="academy-next-slot" hidden></p>
+              <div class="academy-bottom"><span class="price"></span><a class="card-link">자세히 보기 →</a></div>
+            </div>
+          </article>
+        </template>
+      </section>
+      <section class="section section-muted" id="features">
+        <div class="page-width">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">WHY HAGWONMINJOK?</span>
+              <h2>학원 선택의 고민을 줄이는 방법</h2>
+              <p class="section-desc">학부모에게는 비교의 편리함을, 동네 학원에는 소개의 기회를 제공하려 합니다.</p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-icon"><i class="fas fa-search-location" aria-hidden="true"></i></div>
+              <h3>지역별 빠른 탐색</h3>
+              <p>우리 동네와 관심 과목에 맞는 학원 정보를 한눈에 살펴보세요.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-icon"><i class="fas fa-balance-scale" aria-hidden="true"></i></div>
+              <h3>정보를 같은 기준으로 비교</h3>
+              <p>수강료, 수업 대상, 교육 방식 등을 한곳에서 비교하는 서비스를 지향합니다.</p>
+            </div>
+            <div class="stat">
+              <div class="stat-icon"><i class="far fa-comments" aria-hidden="true"></i></div>
+              <h3>간편한 상담 연결</h3>
+              <p>관심 학원을 찾았다면 상담으로 이어지는 과정을 더 단순하게 만들 계획입니다.</p>
+            </div>
+          </div>
+          <div style="background:#e8f6f0;border-radius:15px;padding:24px 26px;margin-top:30px;font-size:14px;color:#37665b" hidden><b>현재 개발 단계</b> · 학원 실제 검색·상담·후기 검증 기능은 추후 계획이며, 오늘 보여주는 학원 데이터는 제품 컨셉을 설명하기 위한 가상 예시입니다.</div>
+        </div>
+      </section>
+      <section class="feedback-section" id="feedback">
+        <div class="page-width feedback-grid">
+          <div>
+            <span class="eyebrow">YOUR VOICE MATTERS</span>
+            <h2 style="margin-top:23px">학원의민족이 생긴다면,<br>이용해 보고 싶으신가요?</h2>
+            <p>대형 학원 말고도 우리 동네의 다양한 학원을 비교할 수 있다면 어떨까요? 짧은 의견 한 번이 서비스 방향을 정하는 데 도움이 됩니다.</p>
+            <div class="feedback-note"><i class="fas fa-shield-alt" aria-hidden="true"></i> 이용 의향과 의견은 수업 프로젝트의 수요 검증에 사용합니다. 이메일은 선택이며, 동의한 경우에만 출시 소식 안내를 위해 받습니다. 실제 학원 상담 신청은 아닙니다.</div>
+          </div>
+          <div class="feedback-card">
+            <h3>30초 이용 의향 조사</h3>
+            <p style="font-size:12px;color:#87999c">이메일 없이도 조사에 참여할 수 있습니다. 입력한 이메일은 출시 알림을 원할 때만 사용됩니다.</p>
+            <form id="interest-form">
+              <div class="field">
+                <label style="margin-bottom:10px">본인이나 가족이 학원을 알아봐야 하는 상황이라면, '학원의민족' 서비스를 이용할 의향이 얼마나 있나요? <span style="color:#dc614d">*</span></label>
+                <div class="radio-row">
+                  <label class="intent-option"><input type="radio" name="intent" value="매우 있다" required><span>매우 있다</span></label>
+                  <label class="intent-option"><input type="radio" name="intent" value="어느 정도 있다"><span>어느 정도 있다</span></label>
+                  <label class="intent-option"><input type="radio" name="intent" value="보통이다"><span>보통이다</span></label>
+                  <label class="intent-option"><input type="radio" name="intent" value="별로 없다"><span>별로 없다</span></label>
+                  <label class="intent-option"><input type="radio" name="intent" value="전혀 없다"><span>전혀 없다</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="interest-email">이메일 (선택 · 출시 알림을 받고 싶은 경우)</label>
+                <input id="interest-email" name="email" type="text" autocomplete="email" inputmode="email" maxlength="120" placeholder="example@email.com">
+                <p class="field-hint">이메일 없이도 제출할 수 있어요. 현재는 아무 텍스트나 입력해도 가능</p>
+              </div>
+              <div class="field">
+                <label for="advice">추가로 있었으면 하는 기능이나 의견 (선택)</label>
+                <textarea id="advice" maxlength="500" placeholder="예: 수강료 비교와 시간표 확인 기능이 있으면 좋겠어요."></textarea>
+              </div>
+              <div class="consent-box">
+                <label class="consent-label" for="email-consent">
+                  <input type="checkbox" id="email-consent">
+                  <span>
+                    <strong>이메일 수집·이용에 동의합니다 (이메일 입력 시 필수)</strong>
+                    <small>목적: 학원의민족 출시 소식 안내 / 항목: 이메일 주소. 이메일을 입력하지 않으면 동의하지 않아도 됩니다. 학원 상담이나 광고 수신 신청이 아닙니다.</small>
+                  </span>
+                </label>
+              </div>
+              <button type="submit" id="interest-submit" class="btn-primary-soft" style="width:100%">의견 제출하기 <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+              <div class="privacy-note" style="margin-top:15px">설문 제출 시 임의 식별자, 제출 시각, 유입 태그, 기기 종류 및 선택한 응답을 저장합니다. 단순 방문은 기록하지 않으며 IP 주소는 수집하지 않습니다. 이메일은 동의한 경우에만 수집하고 공개하지 않습니다.</div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="page-width">
+        <div class="footer-grid">
+          <div><h3>학원의민족</h3><p>지역 내 다양한 학원의 정보를 더 쉽게 비교하는 경험.<br>소규모 학원과 학부모를 연결하는 새로운 방법을 고민합니다.</p></div>
+          <div>
+            <h3 style="font-size:15px">바로가기</h3>
+            <p><a href="#academies">학원 둘러보기</a>　·　<a href="#features">서비스 소개</a>　·　<a href="#feedback">의견 제출</a>　·　<a href="operator.html" target="_blank" rel="noopener">학원 운영자</a>　·　<a href="member.html">마이페이지</a></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span hidden>© 2026 학원의민족 · 수업 과제용 프로토타입 · 모든 학원/가격은 가상 예시</span>
+          <span>© 2026 학원의민족</span>
+          <span>Template designed by <a href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">HTML Codex</a> (Makaan)</span>
+        </div>
+      </div>
+    </footer>
+    <script src="js/config.js"></script>
+    <script src="js/dongne.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/catalog.js" type="module"></script>
+  </body>
+</html>
