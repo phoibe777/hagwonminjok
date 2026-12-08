@@ -6,14 +6,13 @@
 
 ## 1. GitHub 소스 실행
 
-GitHub에서 **Code → Download ZIP**으로 소스를 내려받고 압축을 풉니다. `index.html`이 있는 폴더를 기준으로 아래 방법 중 하나를 사용합니다. 실행하려면 인터넷 연결이 필요합니다.
+GitHub에서 **Code → Download ZIP**으로 소스를 내려받고 압축을 풉니다. 실행에 필요한 설정 파일이 포함되어 있습니다. 인터넷에 연결한 상태에서 `index.html`이 있는 폴더를 기준으로 아래 방법 중 하나를 사용합니다.
 
 ### VS Code와 Live Server
 
 1. VS Code에서 **파일 → 폴더 열기**를 선택해 `index.html`이 있는 폴더를 엽니다.
-2. [공개 Supabase 설정 파일](https://hagwon-minjok.netlify.app/js/supabase-config.js)을 내려받아 프로젝트의 `js/supabase-config.js`로 저장합니다. 같은 `js` 폴더의 `config.example.js`를 복사하고 복사본 이름을 `config.js`로 바꿉니다.
-3. VS Code에 [Live Server 확장](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)을 설치합니다. VS Code 탐색기에서 `index.html`을 우클릭한 뒤 **Open with Live Server**를 선택합니다.
-4. 브라우저에서 [로컬 메인 화면](http://127.0.0.1:5500/)을 엽니다. 회원가입 확인 링크가 같은 로컬 사이트로 돌아오도록 주소에 `127.0.0.1:5500`을 사용합니다.
+2. VS Code에 [Live Server 확장](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)을 설치합니다. VS Code 탐색기에서 `index.html`을 우클릭한 뒤 **Open with Live Server**를 선택합니다.
+3. 브라우저에서 [로컬 메인 화면](http://127.0.0.1:5500/)을 엽니다. 회원가입 확인 링크가 같은 로컬 사이트로 돌아오도록 주소에 `127.0.0.1:5500`을 사용합니다.
 
 ### 터미널 대체 방법
 
@@ -22,20 +21,18 @@ Python 3이 설치된 환경에서는 `index.html`이 있는 폴더에서 아래
 #### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest -Uri "https://hagwon-minjok.netlify.app/js/supabase-config.js" -OutFile "js/supabase-config.js"
-Copy-Item "js/config.example.js" "js/config.js"
 python -m http.server 5500 --bind 127.0.0.1
 ```
 
 #### macOS 또는 Linux
 
 ```sh
-curl -fsSL https://hagwon-minjok.netlify.app/js/supabase-config.js -o js/supabase-config.js
-cp js/config.example.js js/config.js
 python3 -m http.server 5500 --bind 127.0.0.1
 ```
 
-브라우저에서 [로컬 메인 화면](http://127.0.0.1:5500/)을 엽니다. 터미널에서 실행한 서버를 종료하려면 `Ctrl+C`를 누릅니다. 두 실행 방법 모두 배포 사이트와 같은 Supabase에 연결되며, 방문 기록과 설문 저장을 끈 예제 설정을 사용합니다.
+브라우저에서 [로컬 메인 화면](http://127.0.0.1:5500/)을 엽니다. 터미널에서 실행한 서버를 종료하려면 `Ctrl+C`를 누릅니다.
+
+로컬에서도 배포 사이트와 같은 Supabase를 사용합니다. 방문자 기록과 설문 저장은 배포 사이트에서 확인할 수 있습니다.
 
 ## 2. 주요 기능 확인
 
